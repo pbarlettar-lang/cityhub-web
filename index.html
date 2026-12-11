@@ -22,6 +22,13 @@ const COCINAS = [
   {n:7, piso:2, m2:16.00, precio:2400000, estado:"Ocupada"},
   {n:8, piso:2, m2:16.00, precio:4500000, estado:"Ocupada"},
 ];
+/* LOCALES COMERCIALES: cambie "estado" igual que en las cocinas */
+const LOCALES = [
+  {n:1, desc:"Local comercial", estado:"Ocupado"},
+  {n:2, desc:"Local comercial", estado:"Ocupado"},
+  {n:3, desc:"Local comercial", estado:"Ocupado"},
+  {n:4, desc:"Espacio amplio en segundo piso, ideal para discoteca o eventos", estado:"Disponible"},
+];
 const WHATSAPP = "573205236596";
 </script>
 <style>
@@ -101,6 +108,15 @@ h2{font-size:clamp(26px,6vw,40px);line-height:1.15;font-weight:800;margin-bottom
 .equip{display:grid;gap:16px;align-items:center;background:var(--coral);color:#fff;border-radius:22px;padding:22px;margin-top:26px}
 .equip img{border-radius:16px;aspect-ratio:4/3;object-fit:cover;width:100%}
 .equip h3{font-size:24px;font-weight:800;margin-bottom:6px}
+.lgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lc{background:#fff;border-radius:18px;padding:16px;box-shadow:0 8px 24px rgba(10,47,70,.08);display:flex;flex-direction:column;gap:8px}
+.lc h3{font-size:18px;font-weight:800}.lc h3 span{color:var(--coral)}
+.lc p{font-size:13px;color:var(--ink);flex:1}
+.lc .st{align-self:flex-start;font-size:11px;font-weight:800;padding:5px 10px;border-radius:20px;background:#e9edf1;color:#5b6b78}
+.lc.free .st{background:var(--ok);color:#fff}
+.lc .btn{padding:10px 8px;font-size:12px}
+.lc:not(.free) .btn{background:#eef1f4;color:var(--navy)}
+@media(min-width:980px){.lgrid{grid-template-columns:repeat(4,1fr)}}
 /* gallery */
 .gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
 .gal img{width:72vw;max-width:300px;aspect-ratio:3/4;object-fit:cover;border-radius:18px;scroll-snap-align:start;flex:none}
@@ -169,7 +185,7 @@ footer{text-align:center;padding:28px 20px 100px;font-size:13px;color:var(--ink)
   <nav><a class="lk" href="#cocinas">Cocinas</a><a class="lk" href="#virtualhub">Virtual Hub</a><a class="lk" href="#nosotros">Nosotros</a><a class="lk" href="#contacto">Contacto</a>
   <a class="btn coral" href="https://portal.cityhub.com.co">Portal de clientes</a></nav>
 </div>
-<div class="menu"><a href="#cocinas">Cocinas</a><a href="#disponibles">Disponibilidad y precios</a><a href="#virtualhub">Virtual Hub</a><a href="#precios-vh">Tarifas Virtual Hub</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a></div>
+<div class="menu"><a href="#cocinas">Cocinas</a><a href="#disponibles">Disponibilidad y precios</a><a href="#locales">Locales</a><a href="#virtualhub">Virtual Hub</a><a href="#precios-vh">Tarifas Virtual Hub</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a></div>
 </div>
 
 <section class="hero" id="inicio"><div class="wrap">
@@ -229,6 +245,13 @@ footer{text-align:center;padding:28px 20px 100px;font-size:13px;color:var(--ink)
   <div class="filter"><button data-f="all" class="on">Todas</button><button data-f="free">Disponibles</button></div>
   <div class="kgrid" id="kgrid"></div>
   <p class="note">Disponibilidad actualizada por el equipo de City Hub. Confírmala por WhatsApp antes de visitarnos.</p>
+</div></section>
+
+<section id="locales" style="padding-top:0"><div class="wrap">
+  <span class="tag">Locales comerciales</span>
+  <h2>Nuestros <em class="s">locales</em></h2>
+  <p class="lead">Además de las cocinas, tenemos locales en el mismo edificio de la Calle 93. Precio y medidas a consultar.</p>
+  <div class="lgrid" id="lgrid"></div>
 </div></section>
 
 <section style="padding-top:0"><div class="wrap">
@@ -345,6 +368,12 @@ document.querySelectorAll(".filter button").forEach(b => b.onclick = () => {
   b.classList.add("on"); render(b.dataset.f);
 });
 render("all");
+const lg=document.getElementById("lgrid");
+LOCALES.forEach(l=>{const free=(l.estado||"").toLowerCase().startsWith("disponible");
+  const msg=encodeURIComponent(`Hola, me interesa el Local ${l.n} de City Hub`);
+  const d=document.createElement("div");d.className="lc"+(free?" free":"");
+  d.innerHTML=`<span class="st">${l.estado}</span><h3>Local <span>${String(l.n).padStart(2,"0")}</span></h3><p>${l.desc}</p><a class="btn coral" href="https://wa.me/${WHATSAPP}?text=${msg}" target="_blank" rel="noopener">${free?"Me interesa":"Avísame si se libera"}</a>`;
+  lg.appendChild(d)});
 const fb=document.getElementById("flBtn"),fm=document.getElementById("flMenu"),ft=document.getElementById("flTip");
 fb.onclick=ft.onclick=()=>{fm.hidden=!fm.hidden;ft.style.display="none"};
 setTimeout(()=>ft.style.display="none",10000);
