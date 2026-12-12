@@ -64,7 +64,7 @@ h2{font-size:clamp(26px,6vw,40px);line-height:1.15;font-weight:800;margin-bottom
 .hero h1{font-size:clamp(32px,8.5vw,58px);line-height:1.08;font-weight:800}
 .hero p{font-size:17px;color:#dfe7ee;margin:16px 0 24px;max-width:560px}
 .ctas{display:grid;gap:10px}
-.hero .pic{border-radius:22px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.hero .pic{border-radius:22px;overflow:hidden;aspect-ratio:2/1;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.35)}
 .hero .pic img{width:100%;height:100%;object-fit:cover}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px}
 .stats div{background:rgba(255,255,255,.08);border-radius:14px;padding:12px;text-align:center}
@@ -117,6 +117,9 @@ h2{font-size:clamp(26px,6vw,40px);line-height:1.15;font-weight:800;margin-bottom
 .lc .btn{padding:10px 8px;font-size:12px}
 .lc:not(.free) .btn{background:#eef1f4;color:var(--navy)}
 @media(min-width:980px){.lgrid{grid-template-columns:repeat(4,1fr)}}
+.vhtop{display:grid;gap:18px;margin-bottom:22px}
+.reel{width:100%;max-width:300px;margin:0 auto;border-radius:22px;box-shadow:0 18px 40px rgba(0,0,0,.35);display:block;background:#fff}
+@media(min-width:700px){.vhtop{grid-template-columns:1fr 300px;align-items:center}}
 /* gallery */
 .gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
 .gal img{width:72vw;max-width:300px;aspect-ratio:3/4;object-fit:cover;border-radius:18px;scroll-snap-align:start;flex:none}
@@ -200,7 +203,7 @@ footer{text-align:center;padding:28px 20px 100px;font-size:13px;color:var(--ink)
     </div>
     <div class="stats"><div><b>24/7</b><span>Operación</span></div><div><b>8</b><span>Cocinas</span></div><div><b>30 min</b><span>Entregas</span></div></div>
   </div>
-  <div class="pic"><img src="img/cocina-equipada.jpg" alt="Cocina de City Hub"></div>
+  <div class="pic"><img src="img/portada.jpg" alt="Recibimos tus productos, los almacenamos y despachamos por ti"></div>
 </div></section>
 
 <section id="nosotros"><div class="wrap two">
@@ -265,7 +268,8 @@ footer{text-align:center;padding:28px 20px 100px;font-size:13px;color:var(--ink)
 <section class="dark" id="virtualhub"><div class="wrap">
   <span class="tag">Virtual Hub</span>
   <h2>Vende por internet <em class="s">sin abrir una sede</em></h2>
-  <p class="lead">Guardamos tu mercancía en Barranquilla y nos encargamos de todo el proceso, desde el pedido hasta la puerta de tu cliente.</p>
+  <div class="vhtop"><div><p class="lead">Guardamos tu mercancía en Barranquilla y nos encargamos de todo el proceso, desde el pedido hasta la puerta de tu cliente. Empieza desde 1 m³: pagas solo por el espacio que necesitas.</p></div>
+  <video class="reel" src="img/virtualhub.mp4" poster="img/virtualhub-poster.jpg" autoplay muted loop playsinline preload="metadata"></video></div>
   <div class="grid gm2 g3">
     <div class="card"><i>🏬</i><b>Almacenamiento</b><p>Seco, refrigerado o congelado. Económico y seguro.</p></div>
     <div class="card"><i>🧩</i><b>Kitting y picking</b><p>Armamos kits y alistamos cada pedido.</p></div>
