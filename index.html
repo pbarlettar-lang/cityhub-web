@@ -21,7 +21,7 @@ const COCINAS = [
   {n:5, piso:2, m2:22.30, precio:3345000, estado:"Disponible"},
   {n:6, piso:2, m2:16.90, precio:2535000, estado:"Ocupada"},
   {n:7, piso:2, m2:16.00, precio:2400000, estado:"Ocupada"},
-  {n:8, piso:2, m2:16.00, precio:4500000, estado:"Ocupada"},
+  {n:8, piso:2, m2:32.00, precio:4000000, estado:"Disponible", sinPlano:true},
 ];
 /* LOCALES COMERCIALES: cambie "estado" igual que en las cocinas */
 const LOCALES = [
@@ -94,6 +94,7 @@ h2{font-size:clamp(26px,6vw,40px);line-height:1.15;font-weight:800;margin-bottom
 .k{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 8px 24px rgba(10,47,70,.08);display:flex;flex-direction:column}
 .k .plan{background:#fff;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;padding:10px;border-bottom:1px solid #eef1f4;position:relative}
 .k .plan img{max-height:100%;width:auto;object-fit:contain}
+.k .noplan{background:#0A2F46;text-decoration:none}.k .np{color:#fff;text-align:center;display:flex;flex-direction:column;gap:6px;font-size:15px}.k .np b{font-size:44px;color:#E6442E;line-height:1}.k .np small{opacity:.75;font-size:12px}
 .k .badge{position:absolute;top:8px;left:8px;font-size:11px;font-weight:800;padding:6px 12px;border-radius:20px;background:#e9edf1;color:#5b6b78}
 .k.free .badge{background:var(--ok);color:#fff}
 .k.soon .badge{background:#f5a524;color:#fff}
@@ -363,7 +364,7 @@ function render(f){
     const msg = encodeURIComponent(`Hola, me interesa la Cocina ${c.n} de City Hub`);
     const el = document.createElement("div");
     el.className = "k" + (free ? " free" : soon ? " soon" : "");
-    el.innerHTML = `<a class="plan" href="img/plano-cocina-${c.n}.jpg" target="_blank" rel="noopener"><span class="badge">${c.estado}</span><img src="img/plano-cocina-${c.n}.jpg" alt="Plano cocina ${c.n}" loading="lazy"></a>
+    el.innerHTML = `${c.sinPlano ? `<a class="plan noplan" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hola, quiero el plano de la Cocina '+c.n+' de City Hub')}" target="_blank" rel="noopener"><span class="badge">${c.estado}</span><span class="np"><b>${c.m2.toFixed(0)} m²</b>La cocina más amplia<small>Pídenos el plano por WhatsApp</small></span></a>` : `<a class="plan" href="img/plano-cocina-${c.n}.jpg" target="_blank" rel="noopener"><span class="badge">${c.estado}</span><img src="img/plano-cocina-${c.n}.jpg" alt="Plano cocina ${c.n}" loading="lazy"></a>`}
       <div class="body"><h3>Cocina <span>${String(c.n).padStart(2,"0")}</span></h3>
       <div class="meta"><span>📐 ${c.m2.toFixed(2).replace(".",",")} m²</span><span>🏢 Piso ${c.piso}</span></div>
       <div class="price">${fmt(c.precio)} <small>/ mes + IVA</small></div>
