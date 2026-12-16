@@ -18,10 +18,10 @@ const COCINAS = [
   {n:2, piso:1, m2:21.30, precio:3360000, estado:"Ocupada"},
   {n:3, piso:1, m2:20.00, precio:3195000, estado:"Ocupada"},
   {n:4, piso:1, m2:18.00, precio:2700000, estado:"Ocupada"},
-  {n:5, piso:2, m2:22.30, precio:3345000, estado:"Disponible"},
+  {n:5, piso:2, m2:22.30, precio:3345000, estado:"Disponible", promo:true},
   {n:6, piso:2, m2:16.90, precio:2535000, estado:"Ocupada"},
   {n:7, piso:2, m2:16.00, precio:2400000, estado:"Ocupada"},
-  {n:8, piso:2, m2:32.00, precio:4000000, estado:"Disponible", sinPlano:true},
+  {n:8, piso:2, m2:32.00, precio:4000000, estado:"Disponible", sinPlano:true, promo:true},
 ];
 /* LOCALES COMERCIALES: cambie "estado" igual que en las cocinas */
 const LOCALES = [
@@ -94,6 +94,7 @@ h2{font-size:clamp(26px,6vw,40px);line-height:1.15;font-weight:800;margin-bottom
 .k{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 8px 24px rgba(10,47,70,.08);display:flex;flex-direction:column}
 .k .plan{background:#fff;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;padding:10px;border-bottom:1px solid #eef1f4;position:relative}
 .k .plan img{max-height:100%;width:auto;object-fit:contain}
+.promo{background:#E6442E;color:#fff;border-radius:14px;padding:12px 16px;margin:8px 0 14px;font-size:15px;line-height:1.4}.promo b{font-size:17px}.pchip{display:inline-block;background:#fdeae7;color:#c2331f;font-weight:700;font-size:12px;border-radius:999px;padding:4px 10px;margin:2px 0 8px}
 .k .noplan{background:#0A2F46;text-decoration:none}.k .np{color:#fff;text-align:center;display:flex;flex-direction:column;gap:6px;font-size:15px}.k .np b{font-size:44px;color:#E6442E;line-height:1}.k .np small{opacity:.75;font-size:12px}
 .k .badge{position:absolute;top:8px;left:8px;font-size:11px;font-weight:800;padding:6px 12px;border-radius:20px;background:#e9edf1;color:#5b6b78}
 .k.free .badge{background:var(--ok);color:#fff}
@@ -250,6 +251,7 @@ footer{text-align:center;padding:28px 20px 100px;font-size:13px;color:var(--ink)
 <section id="disponibles" style="padding-top:0"><div class="wrap">
   <span class="tag">Disponibilidad y precios</span>
   <h2>Nuestras <em class="s">cocinas</em></h2>
+  <div class="promo">🎁 <b>¡Primer mes gratis!</b> En las cocinas disponibles, firmando contrato mínimo de 12 meses antes del 31 de enero de 2027.</div>
   <p class="lead">Toca el plano para verlo en grande. Precios mensuales antes de IVA.</p>
   <div class="filter"><button data-f="all" class="on">Todas</button><button data-f="free">Disponibles</button></div>
   <div class="kgrid" id="kgrid"></div>
@@ -367,7 +369,7 @@ function render(f){
     el.innerHTML = `${c.sinPlano ? `<a class="plan noplan" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hola, quiero el plano de la Cocina '+c.n+' de City Hub')}" target="_blank" rel="noopener"><span class="badge">${c.estado}</span><span class="np"><b>${c.m2.toFixed(0)} m²</b>La cocina más amplia<small>Pídenos el plano por WhatsApp</small></span></a>` : `<a class="plan" href="img/plano-cocina-${c.n}.jpg" target="_blank" rel="noopener"><span class="badge">${c.estado}</span><img src="img/plano-cocina-${c.n}.jpg" alt="Plano cocina ${c.n}" loading="lazy"></a>`}
       <div class="body"><h3>Cocina <span>${String(c.n).padStart(2,"0")}</span></h3>
       <div class="meta"><span>📐 ${c.m2.toFixed(2).replace(".",",")} m²</span><span>🏢 Piso ${c.piso}</span></div>
-      <div class="price">${fmt(c.precio)} <small>/ mes + IVA</small></div>
+      <div class="price">${fmt(c.precio)} <small>/ mes + IVA</small></div>${c.promo?`<div class="pchip">🎁 Primer mes gratis</div>`:""}
       <a class="btn coral" href="https://wa.me/${WHATSAPP}?text=${msg}" target="_blank" rel="noopener">${free||soon ? "La quiero" : "Avísame si se libera"}</a></div>`;
     g.appendChild(el);
   });
