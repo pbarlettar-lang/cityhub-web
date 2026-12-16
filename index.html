@@ -187,7 +187,37 @@ footer{text-align:center;padding:28px 20px 100px;font-size:13px;color:var(--ink)
   section{padding:76px 0}
 }
 @media(max-width:979px){.bar nav .lk{display:none}}
-</style></head><body>
+</style><script>
+/* Medición de campañas (sin cookies propias; solo se activa Pixel/GA4 si hay ID).
+   Enlaces de anuncios: cityhub.com.co/?c=IG-C8  (o utm_campaign=IG-C8).
+   El código se agrega al mensaje de WhatsApp para que FranLu sepa de dónde viene el lead. */
+const META_PIXEL_ID = "";   // pendiente: ID del Pixel de Meta de CityHub
+const GA4_ID = "";          // pendiente: ID de Google Analytics 4 (G-XXXXXXX)
+(function(){
+  const q = new URLSearchParams(location.search);
+  let code = (q.get("c") || q.get("utm_campaign") || "").toUpperCase().replace(/[^A-Z0-9-]/g,"").slice(0,20);
+  try { if (code) sessionStorage.setItem("ch_code", code); else code = sessionStorage.getItem("ch_code") || ""; } catch(e){}
+  window.CH_CODE = code || "WEB";
+  if (META_PIXEL_ID) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', META_PIXEL_ID); fbq('track', 'PageView');
+  }
+  if (GA4_ID) {
+    const g=document.createElement("script"); g.async=true; g.src="https://www.googletagmanager.com/gtag/js?id="+GA4_ID; document.head.appendChild(g);
+    window.dataLayer=window.dataLayer||[]; window.gtag=function(){dataLayer.push(arguments)}; gtag("js", new Date()); gtag("config", GA4_ID);
+  }
+  document.addEventListener("click", function(ev){
+    const a = ev.target.closest && ev.target.closest('a[href*="wa.me/"]'); if (!a) return;
+    try {
+      const u = new URL(a.href); const t = u.searchParams.get("text") || "Hola, vengo de la página web de CityHub";
+      if (!/\[[A-Z0-9-]+\]$/.test(t)) { u.searchParams.set("text", t + " [" + window.CH_CODE + "]"); a.href = u.toString(); }
+    } catch(e){}
+    if (window.fbq) fbq("track", "Contact");
+    if (window.gtag) gtag("event", "generate_lead", {method: "whatsapp", campaign: window.CH_CODE});
+  }, true);
+})();
+</script>
+</head><body>
 
 <div class="bar"><div class="wrap">
   <a href="#inicio"><img src="img/logo.png" alt="City Hub"></a>
