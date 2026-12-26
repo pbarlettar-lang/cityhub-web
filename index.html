@@ -21,7 +21,7 @@ const COCINAS = [
   {n:5, piso:2, m2:22.30, precio:3345000, estado:"Disponible", promo:true},
   {n:6, piso:2, m2:16.90, precio:2535000, estado:"Ocupada"},
   {n:7, piso:2, m2:16.00, precio:2400000, estado:"Ocupada"},
-  {n:8, piso:2, m2:32.00, precio:4000000, estado:"Disponible", sinPlano:true, promo:true},
+  {n:8, piso:2, m2:32.00, precio:5000000, estado:"Disponible", sinPlano:true, promo:true, equipada:true},
 ];
 /* LOCALES COMERCIALES: cambie "estado" igual que en las cocinas */
 const LOCALES = [
@@ -366,9 +366,9 @@ function render(f){
     const msg = encodeURIComponent(`Hola, me interesa la Cocina ${c.n} de City Hub`);
     const el = document.createElement("div");
     el.className = "k" + (free ? " free" : soon ? " soon" : "");
-    el.innerHTML = `${c.sinPlano ? `<a class="plan noplan" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hola, quiero el plano de la Cocina '+c.n+' de City Hub')}" target="_blank" rel="noopener"><span class="badge">${c.estado}</span><span class="np"><b>${c.m2.toFixed(0)} m²</b>La cocina más amplia<small>Pídenos el plano por WhatsApp</small></span></a>` : `<a class="plan" href="img/plano-cocina-${c.n}.jpg" target="_blank" rel="noopener"><span class="badge">${c.estado}</span><img src="img/plano-cocina-${c.n}.jpg" alt="Plano cocina ${c.n}" loading="lazy"></a>`}
+    el.innerHTML = `${c.sinPlano ? `<a class="plan noplan" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hola, quiero el plano de la Cocina '+c.n+' de City Hub')}" target="_blank" rel="noopener"><span class="badge">${c.estado}</span><span class="np"><b>${c.m2.toFixed(0)} m²</b>${c.equipada?"La cocina más amplia, equipada":"La cocina más amplia"}<small>Pídenos el plano por WhatsApp</small></span></a>` : `<a class="plan" href="img/plano-cocina-${c.n}.jpg" target="_blank" rel="noopener"><span class="badge">${c.estado}</span><img src="img/plano-cocina-${c.n}.jpg" alt="Plano cocina ${c.n}" loading="lazy"></a>`}
       <div class="body"><h3>Cocina <span>${String(c.n).padStart(2,"0")}</span></h3>
-      <div class="meta"><span>📐 ${c.m2.toFixed(2).replace(".",",")} m²</span><span>🏢 Piso ${c.piso}</span></div>
+      <div class="meta"><span>📐 ${c.m2.toFixed(2).replace(".",",")} m²</span><span>🏢 Piso ${c.piso}</span>${c.equipada?"<span>🔧 Equipada</span>":""}</div>
       <div class="price">${fmt(c.precio)} <small>/ mes + IVA</small></div>${c.promo?`<div class="pchip">🎁 Primer mes gratis</div>`:""}
       <a class="btn coral" href="https://wa.me/${WHATSAPP}?text=${msg}" target="_blank" rel="noopener">${free||soon ? "La quiero" : "Avísame si se libera"}</a></div>`;
     g.appendChild(el);
