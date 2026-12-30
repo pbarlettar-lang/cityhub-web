@@ -393,4 +393,13 @@ const fb=document.getElementById("flBtn"),fm=document.getElementById("flMenu"),f
 fb.onclick=ft.onclick=()=>{fm.hidden=!fm.hidden;ft.style.display="none"};
 setTimeout(()=>ft.style.display="none",10000);
 </script>
+<script>/* Contador propio de visitas y clics a WhatsApp (30-dic-2026): va a la hoja "Visitas web" del portal; sin cookies de terceros. */
+(function(){var U="https://script.google.com/macros/s/AKfycby89OhAo6z4wvVgYDzfLuemUOQo-uncLD5x4gJRQ0_LYv_kGFri74Zh7kD2FQ7nQMI-/exec";
+if(!navigator.sendBeacon||/^(localhost|127\.)/.test(location.hostname))return;
+var vid="";try{vid=localStorage.getItem("ch_vid")||Math.random().toString(36).slice(2,10);localStorage.setItem("ch_vid",vid)}catch(e){}
+var q=new URLSearchParams(location.search),ref="";try{ref=document.referrer?new URL(document.referrer).hostname:""}catch(e){}
+function env(ev,x){try{navigator.sendBeacon(U,JSON.stringify({op:"visita",ev:ev,p:location.pathname+(x?"#"+x:""),ref:ref,utm:[q.get("utm_source"),q.get("utm_campaign")].filter(Boolean).join("/"),dev:/Mobi|Android|iPhone/i.test(navigator.userAgent)?"celular":"pc",vid:vid}))}catch(e){}}
+env("visita");
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(a)env("whatsapp",(a.getAttribute("href").match(/wa\.me\/(\d+)/)||[,""])[1].slice(-4))},true);
+})();</script>
 </body></html>
