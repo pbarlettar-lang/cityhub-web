@@ -1,0 +1,8 @@
+# Archivos que Claude no cambia sin confirmar. Formato: patrón | por qué
+CNAME | es el dominio cityhub.com.co; si se daña la web se cae
+robots.txt | controla qué ve Google
+sitemap.xml | lo usa Google para encontrar la página
+privacidad/* | la exigen Play Store y App Store; cambiarla puede frenar la app
+eliminar-cuenta/* | la exigen Play Store y App Store
+_config.yml | decide qué se publica en GitHub Pages
+.claude/* | son las reglas y el candado de Claude
