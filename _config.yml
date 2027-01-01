@@ -1,0 +1,2 @@
+# GitHub Pages: no publicar los archivos de trabajo de Claude.
+exclude: ["CLAUDE.md", ".claude"]
